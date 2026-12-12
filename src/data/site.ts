@@ -37,7 +37,7 @@ export const SITE = {
     'Senior Developer Advocate at Solace in Chicago. Former z/OS mainframe security engineer and big data researcher; CAD maker, 3D printer, woodworker, and homelab builder.',
   author: 'Jamieson Walker',
   location: 'Chicago, IL',
-  email: 'jamiesongwalker@gmail.com',
+  email: 'engineering@jamiesonwalker.com',
   // Under construction — add your GitHub URL here when ready to link it publicly:
   githubUrl: '',
   linkedinUrl: 'https://www.linkedin.com/in/walkerjamieson',
@@ -109,7 +109,7 @@ export const PERSONAL_PURSUITS: Pursuit[] = [
 export const RESUME = {
   name: 'Jamieson Walker',
   location: 'Chicago, IL',
-  email: 'jamiesongwalker@gmail.com',
+  email: 'engineering@jamiesonwalker.com',
   linkedinLabel: 'linkedin.com/in/walkerjamieson',
   linkedinUrl: 'https://www.linkedin.com/in/walkerjamieson',
   experience: [
