@@ -1,6 +1,6 @@
-/* Option B: Golden-Age Light Studio Design Tokens */
+/* Site design tokens */
 :root {
-  /* Core palette (user swatches + complementary accents) */
+  /* Core palette */
   --bg-canvas: #F7EFE1;
   --bg-surface: #FFFFFF;
   --bg-subtle: #FAF4E8;

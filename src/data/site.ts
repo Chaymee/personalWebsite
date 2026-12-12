@@ -38,10 +38,10 @@ export const SITE = {
   author: 'Jamieson Walker',
   location: 'Chicago, IL',
   email: 'engineering@jamiesonwalker.com',
-  // Under construction — add your GitHub URL here when ready to link it publicly:
+  // Add GitHub profile URL here when ready to link publicly:
   githubUrl: '',
   linkedinUrl: 'https://www.linkedin.com/in/walkerjamieson',
-  // Phone intentionally omitted from public web pages by default for privacy.
+  // Phone omitted from public web pages.
 };
 
 export const NAV_ITEMS: NavItem[] = [
