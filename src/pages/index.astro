@@ -1,0 +1,409 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { HOME_PILLARS, PERSONAL_PURSUITS } from '../data/site';
+
+const allPosts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => {
+  const timeA = a.data.pubDate?.getTime() ?? 0;
+  const timeB = b.data.pubDate?.getTime() ?? 0;
+  return timeB - timeA;
+});
+const recentPosts = allPosts.slice(0, 3);
+
+const featuredProjects = (await getCollection('projects'))
+  .filter((p) => p.data.featured)
+  .slice(0, 3);
+
+function formatDate(date: Date) {
+  return date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+  });
+}
+---
+
+<BaseLayout>
+  <!-- Split Hero (Option B: Golden-Age Light Studio) -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="mono-label hero-kicker">Chicago, IL · Developer Advocate, Engineer &amp; Maker</p>
+        <h1 class="hero-title">
+          Hey, I’m
+          <span class="name-underline">
+            Jamieson.
+            <svg viewBox="0 0 220 18" fill="none" aria-hidden="true" class="brush-svg">
+              <path
+                d="M4 13.5C58 4.5 142 3.5 216 10.5"
+                stroke="#D55311"
+                stroke-width="4.5"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
+        </h1>
+        <p class="hero-lead">
+          From securing enterprise z/OS mainframes and modeling research impact in a big data lab
+          to Fortune 500 Sales Engineering and Developer Advocacy at Solace—plus CAD, 3D printing,
+          woodworking, and a family homelab after hours.
+        </p>
+
+        <div class="hero-actions">
+          <a href="/about" class="btn btn-primary">
+            Read My Story <span aria-hidden="true">→</span>
+          </a>
+          <a href="/resume" class="btn btn-secondary">
+            View Resume
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-artwork">
+        <img
+          src="/images/hero-mascot.png"
+          alt="Retro 1930s cartoon punch-card character leaning against a glowing 3D glass and brushed-brass mainframe cube"
+          width="1400"
+          height="1050"
+          loading="eager"
+        />
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- Three Career Pillars -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="mono-label">01 // Career Arc</p>
+          <h2>Where Systems Meet Storytelling</h2>
+        </div>
+        <a href="/about" class="section-link">Full story →</a>
+      </div>
+
+      <div class="pillars-grid">
+        {HOME_PILLARS.map((pillar) => (
+          <a href={pillar.href} class="card card-interactive pillar-card">
+            <div class="spot-frame">
+              <img src={pillar.image} alt={pillar.imageAlt} width="600" height="600" loading="lazy" />
+            </div>
+            <h3>{pillar.title}</h3>
+            <p>{pillar.description}</p>
+            <div class="pill-row">
+              {pillar.tags.map((tag) => (
+                <span class="pill">{tag}</span>
+              ))}
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Making & Homelab -->
+  <section class="section section-tight">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="mono-label">02 // Workshop &amp; Home</p>
+          <h2>Making &amp; Homelab</h2>
+        </div>
+        <a href="/projects?category=Making+%26+Homelab" class="section-link">See workshop →</a>
+      </div>
+
+      <div class="pursuits-grid">
+        {PERSONAL_PURSUITS.map((item) => (
+          <a href={item.href} class="card card-interactive pursuit-card">
+            <div class="card-top-row">
+              <div class="pill-row">
+                {item.tags.map((tag) => (
+                  <span class="pill pill-subtle">{tag}</span>
+                ))}
+              </div>
+              {item.status === 'under-construction' && (
+                <span class="pill pill-construction">Under construction</span>
+              )}
+            </div>
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+            <span class="read-more">View topic scaffold →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Projects -->
+  <section class="section section-tight">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="mono-label">03 // Selected Work</p>
+          <h2>Featured Projects</h2>
+        </div>
+        <a href="/projects" class="section-link">All projects →</a>
+      </div>
+
+      <div class="projects-grid">
+        {featuredProjects.map((project) => (
+          <a href={`/projects/${project.id}`} class="card card-interactive project-card">
+            <div class="project-meta">
+              <span class="mono-label">{project.data.year}</span>
+              <span class="pill pill-subtle">{project.data.category}</span>
+            </div>
+            <h3>{project.data.title}</h3>
+            <p>{project.data.summary}</p>
+            <div class="card-footer-row">
+              <span class="read-more">Explore build →</span>
+              {project.data.status === 'under-construction' && (
+                <span class="pill pill-construction">Under construction</span>
+              )}
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent Writing / Blog Scaffolds -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="mono-label">04 // Writing &amp; Blog Scaffolds</p>
+          <h2>Blog Topics</h2>
+        </div>
+        <a href="/blog" class="section-link">All 6 topics →</a>
+      </div>
+
+      <div class="blog-grid">
+        {recentPosts.map((post) => (
+          <a href={`/blog/${post.id}`} class="card card-interactive blog-card">
+            <div class="blog-card-top">
+              {post.data.status === 'under-construction' || !post.data.pubDate ? (
+                <span class="pill pill-construction">Under construction</span>
+              ) : (
+                <time class="mono-label" datetime={post.data.pubDate.toISOString()}>
+                  {formatDate(post.data.pubDate)}
+                </time>
+              )}
+              {post.data.tags[0] && (
+                <span class="pill pill-orange">{post.data.tags[0]}</span>
+              )}
+            </div>
+            <h3>{post.data.title}</h3>
+            <p>{post.data.description}</p>
+            <span class="read-more">
+              {post.data.status === 'under-construction' ? 'Open scaffold →' : 'Read article →'}
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: 3rem 3.5rem;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: center;
+    gap: 2.5rem;
+  }
+
+  .hero-kicker {
+    margin-bottom: 0.75rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2.5rem, 5vw, 3.85rem);
+    font-weight: 700;
+    line-height: 1.08;
+    margin-bottom: 1.25rem;
+    color: var(--ink-heading);
+  }
+
+  .name-underline {
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .brush-svg {
+    position: absolute;
+    left: -2%;
+    right: -2%;
+    bottom: -0.14em;
+    width: 104%;
+    height: auto;
+    pointer-events: none;
+  }
+
+  .hero-lead {
+    font-size: 1.1rem;
+    line-height: 1.62;
+    color: var(--ink-primary);
+    max-width: 48ch;
+    margin-bottom: 1.75rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  .hero-artwork {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .hero-artwork img {
+    width: 100%;
+    max-width: 540px;
+    border-radius: var(--radius-lg);
+    -webkit-mask-image: radial-gradient(ellipse 84% 84% at 50% 50%, #000 72%, transparent 100%);
+    mask-image: radial-gradient(ellipse 84% 84% at 50% 50%, #000 72%, transparent 100%);
+  }
+
+  .section-tight {
+    padding-top: 0.5rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .section-header h2 {
+    font-size: clamp(1.65rem, 3vw, 2.15rem);
+    margin: 0.25rem 0 0;
+  }
+
+  .section-link {
+    font-weight: 600;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+
+  .pillars-grid,
+  .projects-grid,
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .pursuits-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .pillar-card,
+  .pursuit-card,
+  .project-card,
+  .blog-card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .spot-frame {
+    height: 128px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+  }
+
+  .spot-frame img {
+    max-height: 124px;
+    width: auto;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+
+  .pillar-card h3,
+  .pursuit-card h3,
+  .project-card h3,
+  .blog-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .pillar-card p,
+  .pursuit-card p,
+  .project-card p,
+  .blog-card p {
+    color: var(--ink-muted);
+    font-size: 0.95rem;
+    margin-bottom: 1.25rem;
+    flex: 1;
+  }
+
+  .card-top-row,
+  .project-meta,
+  .blog-card-top,
+  .card-footer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+    flex-wrap: wrap;
+  }
+
+  .card-footer-row {
+    margin-bottom: 0;
+    margin-top: auto;
+  }
+
+  .pill-construction {
+    background-color: rgba(217, 185, 130, 0.28);
+    color: var(--ink-walnut);
+    border: 1px solid var(--border-sand);
+  }
+
+  .read-more {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--accent-orange);
+  }
+
+  @media (max-width: 920px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+      text-align: left;
+    }
+
+    .hero-artwork {
+      order: -1;
+    }
+
+    .hero-artwork img {
+      max-width: 400px;
+    }
+
+    .pillars-grid,
+    .pursuits-grid,
+    .projects-grid,
+    .blog-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

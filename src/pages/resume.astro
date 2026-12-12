@@ -1,0 +1,233 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { RESUME, SITE } from '../data/site';
+---
+
+<BaseLayout title="Resume" description={`Resume of ${RESUME.name} — Senior Developer Advocate, Sales Engineer, and z/OS Software Engineer.`}>
+  <section class="section">
+    <div class="container resume-shell">
+      <div class="resume-toolbar no-print">
+        <div>
+          <p class="mono-label">Curriculum Vitae</p>
+          <h1 class="toolbar-title">Resume</h1>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="window.print()">
+          Print / Save PDF
+        </button>
+      </div>
+
+      <article class="card resume-sheet">
+        <header class="resume-header">
+          <h2>{RESUME.name}</h2>
+          <p class="resume-contact">
+            <a href={`mailto:${RESUME.email}`}>{RESUME.email}</a>
+            <span aria-hidden="true"> · </span>
+            <span>{RESUME.location}</span>
+            <span aria-hidden="true"> · </span>
+            <a href={RESUME.linkedinUrl} target="_blank" rel="noopener noreferrer">
+              {RESUME.linkedinLabel}
+            </a>
+          </p>
+        </header>
+
+        <section class="resume-block">
+          <h3 class="resume-section-title">Experience</h3>
+          {RESUME.experience.map((job) => (
+            <div class="job">
+              <div class="job-head">
+                <div>
+                  <p class="job-company">{job.company}</p>
+                  <h4 class="job-role">{job.role}</h4>
+                </div>
+                <span class="mono-label job-period">{job.period}</span>
+              </div>
+              <ul>
+                {job.highlights.map((bullet) => (
+                  <li>{bullet}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </section>
+
+        <section class="resume-block">
+          <h3 class="resume-section-title">Education</h3>
+          <div class="job">
+            <p class="job-company">{RESUME.education.school}</p>
+            <p class="edu-degree">{RESUME.education.degree}</p>
+            <p class="edu-detail">{RESUME.education.detail}</p>
+          </div>
+        </section>
+
+        <section class="resume-block">
+          <h3 class="resume-section-title">Skills</h3>
+          <div class="skills-list">
+            {RESUME.skills.map((group) => (
+              <div class="skill-row">
+                <span class="skill-group">{group.group}:</span>{' '}
+                <span>{group.items.join(', ')}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section class="resume-block">
+          <h3 class="resume-section-title">Awards</h3>
+          <ul class="awards-list">
+            {RESUME.awards.map((award) => (
+              <li>{award}</li>
+            ))}
+          </ul>
+        </section>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .resume-shell {
+    max-width: 880px;
+  }
+
+  .resume-toolbar {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .toolbar-title {
+    margin: 0.25rem 0 0;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+  }
+
+  .resume-sheet {
+    padding: clamp(1.75rem, 4vw, 3rem);
+  }
+
+  .resume-header {
+    padding-bottom: 1.25rem;
+    border-bottom: 2px solid var(--accent-sand);
+    margin-bottom: 1.75rem;
+  }
+
+  .resume-header h2 {
+    font-size: clamp(1.85rem, 3.5vw, 2.4rem);
+    margin: 0 0 0.45rem;
+    color: var(--ink-primary);
+  }
+
+  .resume-contact {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 0.96rem;
+  }
+
+  .resume-block + .resume-block {
+    margin-top: 2rem;
+  }
+
+  .resume-section-title {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent-orange);
+    border-bottom: 1px solid var(--border-sand);
+    padding-bottom: 0.4rem;
+    margin: 0 0 1.1rem;
+  }
+
+  .job + .job {
+    margin-top: 1.5rem;
+  }
+
+  .job-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.5rem;
+  }
+
+  .job-company {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--ink-heading);
+    margin: 0;
+  }
+
+  .job-role {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 1.02rem;
+    color: var(--ink-primary);
+    margin: 0.1rem 0 0;
+  }
+
+  .job-period {
+    white-space: nowrap;
+  }
+
+  .job ul,
+  .awards-list {
+    margin: 0.4rem 0 0;
+    padding-left: 1.25rem;
+  }
+
+  .job li + li,
+  .awards-list li + li {
+    margin-top: 0.35rem;
+  }
+
+  .edu-degree {
+    margin: 0.2rem 0 0.2rem;
+    font-weight: 600;
+  }
+
+  .edu-detail {
+    margin: 0;
+    color: var(--ink-muted);
+  }
+
+  .skills-list {
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .skill-group {
+    font-weight: 700;
+    color: var(--ink-heading);
+  }
+
+  @media print {
+    .resume-shell {
+      max-width: 100%;
+    }
+
+    .section {
+      padding-block: 0;
+    }
+
+    .resume-sheet {
+      padding: 0;
+    }
+
+    .resume-header {
+      border-bottom-color: #333;
+      margin-bottom: 1rem;
+      padding-bottom: 0.65rem;
+    }
+
+    .resume-block + .resume-block {
+      margin-top: 1.15rem;
+    }
+
+    .job + .job {
+      margin-top: 0.9rem;
+    }
+  }
+</style>

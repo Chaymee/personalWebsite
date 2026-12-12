@@ -1,0 +1,173 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { RESUME, SITE } from '../data/site';
+---
+
+<BaseLayout title="About" description={`About ${SITE.author} — z/OS security, big data research, Fortune 500 Sales Engineering, Developer Advocacy, making & homelabbing.`}>
+  <section class="section">
+    <div class="container about-layout">
+      <div class="about-intro">
+        <p class="mono-label">About Me · {SITE.location}</p>
+        <h1>From securing z/OS databases to developer advocacy—and making things at home.</h1>
+        <p class="lead">
+          I’m a Chicago-based Senior Developer Advocate in the Office of the CTO at Solace,
+          with roots in big data research, mainframe systems security, and Fortune 500 Sales Engineering.
+        </p>
+      </div>
+
+      <div class="about-body grid-two">
+        <div class="prose card">
+          <h2>The Short Version</h2>
+          <p>
+            In my big data research lab at <strong>Northern Illinois University</strong> (B.S. Computer Science,
+            <em>Summa Cum Laude</em>), our research focused on how social media interactions around academic
+            work can model the effectiveness and impact of research—work that resulted in a publication at
+            ACM/IEEE JCDL.
+          </p>
+          <p>
+            After graduating, I worked on <strong>z/OS systems at Broadcom</strong> in the greenscreen,
+            writing C and Assembly and maintaining software that keeps the world’s and the United States’
+            largest database systems safe. While there, I built a system that allowed users to log in to
+            any desired third-party web service using their z/OS credentials—alongside REST APIs,
+            privileged-access capabilities, Fortune 500 level 1 and level 3 support, and conference talks
+            on TLS, PKI, and hardware crypto co-processors.
+          </p>
+          <p>
+            At <strong>Solace</strong>, I spent four years as a <strong>Sales Engineer</strong> working on
+            large enterprise deals with complicated product stacks to drive real business value and help
+            close Fortune 500 customers. Today, as a <strong>Senior Developer Advocate</strong> in the
+            Office of the CTO, I work closely with our field team, product team, and leadership team to
+            deliver high-quality content for external developers, conferences, and the field, and to drive
+            progress on our open-source and public software initiatives.
+          </p>
+          <p>
+            Outside of work, I love building things hands-on: I design in CAD and make useful tools,
+            household repairs, and toys or games using 3D printing and woodworking. I also run a homelab
+            with many applications that keep day-to-day life running smoothly for me and my family.
+          </p>
+
+          <div class="about-cta">
+            <a href="/resume" class="btn btn-primary">View Full Resume →</a>
+            <a href="/blog" class="btn btn-secondary">Browse Blog Topics</a>
+          </div>
+        </div>
+
+        <aside class="timeline card">
+          <p class="mono-label">Career Timeline</p>
+          <h2>The Journey</h2>
+          <ol class="timeline-list">
+            {RESUME.experience.map((item) => (
+              <li class="timeline-item">
+                <span class="mono-label">{item.period}</span>
+                <h3>{item.role}</h3>
+                <p class="company">{item.company}</p>
+              </li>
+            ))}
+            <li class="timeline-item">
+              <span class="mono-label">May 2018</span>
+              <h3>{RESUME.education.degree}</h3>
+              <p class="company">{RESUME.education.school}</p>
+              <p class="detail">{RESUME.education.detail}</p>
+            </li>
+          </ol>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about-intro {
+    max-width: 72ch;
+    margin-bottom: 2.5rem;
+  }
+
+  .about-intro h1 {
+    font-size: clamp(2.1rem, 4vw, 3rem);
+    margin-top: 0.4rem;
+    margin-bottom: 1rem;
+  }
+
+  .lead {
+    font-size: 1.15rem;
+    color: var(--ink-muted);
+    line-height: 1.65;
+  }
+
+  .grid-two {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+    gap: 1.75rem;
+    align-items: start;
+  }
+
+  .prose h2:first-child {
+    margin-top: 0;
+  }
+
+  .about-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+
+  .timeline h2 {
+    margin-top: 0.35rem;
+    margin-bottom: 1.25rem;
+    font-size: 1.5rem;
+  }
+
+  .timeline-list {
+    list-style: none;
+    padding: 0 0 0 1.25rem;
+    margin: 0;
+    border-left: 2px solid var(--accent-sand);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-bottom: 1.5rem;
+  }
+
+  .timeline-item:last-child {
+    padding-bottom: 0;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: calc(-1.25rem - 6px);
+    top: 0.35rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--accent-orange);
+    border: 2px solid var(--bg-surface);
+  }
+
+  .timeline-item h3 {
+    font-size: 1.05rem;
+    margin: 0.2rem 0 0.2rem;
+    color: var(--ink-primary);
+  }
+
+  .company {
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--accent-teal);
+    margin: 0;
+  }
+
+  .detail {
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+    margin: 0.3rem 0 0;
+  }
+
+  @media (max-width: 860px) {
+    .grid-two {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

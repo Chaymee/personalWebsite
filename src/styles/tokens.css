@@ -1,0 +1,53 @@
+/* Option B: Golden-Age Light Studio Design Tokens */
+:root {
+  /* Core palette (user swatches + complementary accents) */
+  --bg-canvas: #F7EFE1;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #FAF4E8;
+  --bg-tint-gold: rgba(217, 185, 130, 0.16);
+
+  --ink-primary: #21150C;
+  --ink-heading: #7A4F2B;
+  --ink-walnut: #885D35;
+  --ink-muted: #5E4632;
+
+  --accent-orange: #D55311;
+  --accent-orange-hover: #B9440B;
+  --accent-gold: #D9B982;
+  --accent-sand: #D2B982;
+  --accent-teal: #1D4E56;
+  --accent-teal-hover: #153B42;
+  --accent-teal-text: #FAF4E8;
+
+  /* 3270 CRT greenscreen nod for code blocks & subtle technical tags */
+  --code-bg: #19241D;
+  --code-border: #2C3F33;
+  --code-green: #64E3A1;
+  --code-gold: #D9B982;
+  --code-text: #EAF3EC;
+
+  /* Borders & shadows */
+  --border-sand: rgba(210, 185, 130, 0.65);
+  --border-walnut: rgba(136, 93, 53, 0.28);
+  --shadow-card: 0 10px 30px -12px rgba(33, 21, 12, 0.08),
+                 0 2px 8px -2px rgba(136, 93, 53, 0.06);
+  --shadow-card-hover: 0 18px 38px -14px rgba(33, 21, 12, 0.14),
+                       0 4px 12px -2px rgba(213, 83, 17, 0.08);
+
+  /* Typography */
+  --font-display: 'Fraunces', Georgia, Cambria, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Layout & Radii */
+  --container-max: 1120px;
+  --prose-max: 72ch;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 9999px;
+
+  /* Gentle motion */
+  --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 160ms var(--ease-snappy);
+}

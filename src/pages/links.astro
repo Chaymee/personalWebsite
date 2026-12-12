@@ -1,0 +1,171 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+
+interface DirectoryItem {
+  label: string;
+  sub: string;
+  href?: string;
+  tag: string;
+  external?: boolean;
+  underConstruction?: boolean;
+}
+
+const directoryLinks: DirectoryItem[] = [
+  {
+    label: 'LinkedIn',
+    sub: 'linkedin.com/in/walkerjamieson',
+    href: SITE.linkedinUrl,
+    tag: 'Network',
+    external: true,
+  },
+  {
+    label: 'Email Me',
+    sub: SITE.email,
+    href: `mailto:${SITE.email}`,
+    tag: 'Direct',
+  },
+  {
+    label: 'Web Resume',
+    sub: 'Experience, education & skills (print-ready)',
+    href: '/resume',
+    tag: 'CV',
+  },
+  {
+    label: 'Projects',
+    sub: 'z/OS, big data research, Fortune 500 GTM & making',
+    href: '/projects',
+    tag: 'Work',
+  },
+  {
+    label: 'Blog & Topic Scaffolds',
+    sub: 'Essays and upcoming writing scaffolds',
+    href: '/blog',
+    tag: 'Writing',
+  },
+  {
+    label: 'GitHub',
+    sub: 'Open-source & personal repositories — link coming soon',
+    href: SITE.githubUrl || undefined,
+    tag: 'Code',
+    external: true,
+    underConstruction: !SITE.githubUrl,
+  },
+  {
+    label: 'Talks, Videos & Open-Source Initiatives',
+    sub: 'Curated external conference talks and public links — coming soon',
+    tag: 'Community',
+    underConstruction: true,
+  },
+];
+---
+
+<BaseLayout title="Links" description={`Connect with ${SITE.author} across LinkedIn, email, resume, projects, and blog.`}>
+  <section class="section">
+    <div class="container links-shell">
+      <div class="links-head">
+        <p class="mono-label">Directory // {SITE.domain}</p>
+        <h1>Links</h1>
+        <p class="page-lead">
+          Places to reach me, read my resume, and follow along as new links and writeups go live.
+        </p>
+      </div>
+
+      <div class="links-grid">
+        {directoryLinks.map((item) =>
+          item.href ? (
+            <a
+              href={item.href}
+              class="card card-interactive link-card"
+              target={item.external ? '_blank' : undefined}
+              rel={item.external ? 'noopener noreferrer' : undefined}
+            >
+              <div>
+                <span class="pill pill-subtle">{item.tag}</span>
+                <h2>{item.label}</h2>
+                <p>{item.sub}</p>
+              </div>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          ) : (
+            <div class="card link-card link-card-static">
+              <div>
+                <div class="pill-row">
+                  <span class="pill pill-subtle">{item.tag}</span>
+                  <span class="pill pill-construction">Under construction</span>
+                </div>
+                <h2>{item.label}</h2>
+                <p>{item.sub}</p>
+              </div>
+            </div>
+          ),
+        )}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .links-shell {
+    max-width: 780px;
+  }
+
+  .links-head {
+    margin-bottom: 2rem;
+  }
+
+  .links-head h1 {
+    font-size: clamp(2.1rem, 4vw, 3rem);
+    margin: 0.35rem 0 0.65rem;
+  }
+
+  .page-lead {
+    color: var(--ink-muted);
+    font-size: 1.1rem;
+    margin: 0;
+  }
+
+  .links-grid {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .link-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    text-decoration: none;
+    color: inherit;
+    padding: 1.35rem 1.6rem;
+  }
+
+  .link-card-static {
+    opacity: 0.88;
+    background-color: var(--bg-subtle);
+  }
+
+  .pill-construction {
+    background-color: rgba(217, 185, 130, 0.28);
+    color: var(--ink-walnut);
+    border: 1px solid var(--border-sand);
+  }
+
+  .link-card h2 {
+    font-size: 1.25rem;
+    margin: 0.55rem 0 0.25rem;
+  }
+
+  .link-card p {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 0.94rem;
+  }
+
+  .arrow {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--accent-orange);
+    flex-shrink: 0;
+  }
+</style>

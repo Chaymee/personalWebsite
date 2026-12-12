@@ -1,0 +1,193 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+
+const projects = await getCollection('projects');
+const categories = [
+  'All',
+  'Systems & Mainframe',
+  'Distributed Systems & AI',
+  'Content & GTM',
+  'Making & Homelab',
+];
+---
+
+<BaseLayout title="Projects" description={`Selected z/OS, research, Fortune 500 GTM, open source, and making/homelab projects by ${SITE.author}.`}>
+  <section class="section">
+    <div class="container">
+      <div class="page-head">
+        <p class="mono-label">Work, Research &amp; Workshop</p>
+        <h1>Projects</h1>
+        <p class="page-lead">
+          Highlights across z/OS database security and authentication, big data research impact modeling,
+          Fortune 500 Sales Engineering, Developer Advocacy, plus CAD/3D printing and my family homelab.
+        </p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filter projects by category">
+        {categories.map((cat, idx) => (
+          <button
+            type="button"
+            class:list={['filter-btn', { active: idx === 0 }]}
+            data-category={cat}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+
+      <div class="projects-grid">
+        {projects.map((project) => (
+          <a
+            href={`/projects/${project.id}`}
+            class="card card-interactive project-card"
+            data-project-category={project.data.category}
+          >
+            <div class="card-top">
+              <span class="mono-label">{project.data.year}</span>
+              <div class="pill-row">
+                <span class="pill pill-subtle">{project.data.category}</span>
+                {project.data.status === 'under-construction' && (
+                  <span class="pill pill-construction">Under construction</span>
+                )}
+              </div>
+            </div>
+            <h2>{project.data.title}</h2>
+            <p>{project.data.summary}</p>
+            <div class="pill-row">
+              {project.data.tags.map((tag) => (
+                <span class="pill">{tag}</span>
+              ))}
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head {
+    max-width: 68ch;
+    margin-bottom: 1.75rem;
+  }
+
+  .page-head h1 {
+    font-size: clamp(2.1rem, 4vw, 3rem);
+    margin: 0.35rem 0 0.75rem;
+  }
+
+  .page-lead {
+    color: var(--ink-muted);
+    font-size: 1.1rem;
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 2rem;
+  }
+
+  .filter-btn {
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 0.55rem 1rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-sand);
+    background-color: var(--bg-surface);
+    color: var(--ink-primary);
+    cursor: pointer;
+    transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+  }
+
+  .filter-btn:hover {
+    border-color: var(--accent-orange);
+    color: var(--accent-orange);
+  }
+
+  .filter-btn.active {
+    background-color: var(--accent-orange);
+    border-color: var(--accent-orange);
+    color: #FFFFFF;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .project-card[hidden] {
+    display: none;
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.85rem;
+    flex-wrap: wrap;
+  }
+
+  .pill-construction {
+    background-color: rgba(217, 185, 130, 0.28);
+    color: var(--ink-walnut);
+    border: 1px solid var(--border-sand);
+  }
+
+  .project-card h2 {
+    font-size: 1.35rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .project-card p {
+    color: var(--ink-muted);
+    margin-bottom: 1.35rem;
+    flex: 1;
+  }
+
+  @media (max-width: 780px) {
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  const cards = document.querySelectorAll<HTMLElement>('[data-project-category]');
+
+  function applyFilter(category: string) {
+    buttons.forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.category === category);
+    });
+    cards.forEach((card) => {
+      const match = category === 'All' || card.dataset.projectCategory === category;
+      card.hidden = !match;
+    });
+  }
+
+  const initialCategory = new URLSearchParams(window.location.search).get('category');
+  if (initialCategory) {
+    const valid = Array.from(buttons).some((b) => b.dataset.category === initialCategory);
+    if (valid) applyFilter(initialCategory);
+  }
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.category ?? 'All';
+      applyFilter(cat);
+    });
+  });
+</script>

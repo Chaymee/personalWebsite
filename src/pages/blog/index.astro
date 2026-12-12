@@ -1,0 +1,206 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => {
+  const timeA = a.data.pubDate?.getTime() ?? 0;
+  const timeB = b.data.pubDate?.getTime() ?? 0;
+  return timeB - timeA;
+});
+
+const topicFilters = [
+  'All',
+  'z/OS',
+  'Big Data',
+  'Sales Engineering',
+  'Developer Advocacy',
+  'Making',
+  'Homelab',
+];
+
+function formatDate(date: Date) {
+  return date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+  });
+}
+---
+
+<BaseLayout title="Blog" description={`Writing scaffolds and essays on z/OS security, big data research, Fortune 500 Sales Engineering, Developer Advocacy, making, and homelabbing by ${SITE.author}.`}>
+  <section class="section">
+    <div class="container blog-shell">
+      <div class="blog-head">
+        <div>
+          <p class="mono-label">Essays &amp; Topic Scaffolds</p>
+          <h1>Blog</h1>
+          <p class="page-lead">
+            Articles and in-progress writing scaffolds covering z/OS database security,
+            big data research impact modeling, Fortune 500 Sales Engineering, Developer Advocacy,
+            CAD/3D printing &amp; woodworking, and my family homelab.
+          </p>
+        </div>
+        <a href="/rss.xml" class="btn btn-ghost">RSS Feed</a>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filter blog posts by topic">
+        {topicFilters.map((topic, idx) => (
+          <button
+            type="button"
+            class:list={['filter-btn', { active: idx === 0 }]}
+            data-topic={topic}
+          >
+            {topic}
+          </button>
+        ))}
+      </div>
+
+      <div class="posts-list">
+        {posts.map((post) => (
+          <a
+            href={`/blog/${post.id}`}
+            class="card card-interactive post-row"
+            data-post-tags={post.data.tags.join('|')}
+          >
+            <div class="post-meta">
+              {post.data.status === 'under-construction' || !post.data.pubDate ? (
+                <span class="pill pill-construction">Under construction</span>
+              ) : (
+                <time class="mono-label" datetime={post.data.pubDate.toISOString()}>
+                  {formatDate(post.data.pubDate)}
+                </time>
+              )}
+            </div>
+            <h2>{post.data.title}</h2>
+            <p>{post.data.description}</p>
+            <div class="pill-row">
+              {post.data.tags.map((tag) => (
+                <span class="pill pill-orange">{tag}</span>
+              ))}
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .blog-shell {
+    max-width: 860px;
+  }
+
+  .blog-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.75rem;
+  }
+
+  .blog-head h1 {
+    font-size: clamp(2.1rem, 4vw, 3rem);
+    margin: 0.35rem 0 0.6rem;
+  }
+
+  .page-lead {
+    color: var(--ink-muted);
+    font-size: 1.08rem;
+    max-width: 60ch;
+    margin: 0;
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-bottom: 1.85rem;
+  }
+
+  .filter-btn {
+    font-family: var(--font-sans);
+    font-size: 0.86rem;
+    font-weight: 600;
+    padding: 0.5rem 0.95rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-sand);
+    background-color: var(--bg-surface);
+    color: var(--ink-primary);
+    cursor: pointer;
+    transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+  }
+
+  .filter-btn:hover {
+    border-color: var(--accent-orange);
+    color: var(--accent-orange);
+  }
+
+  .filter-btn.active {
+    background-color: var(--accent-orange);
+    border-color: var(--accent-orange);
+    color: #FFFFFF;
+  }
+
+  .posts-list {
+    display: grid;
+    gap: 1.35rem;
+  }
+
+  .post-row {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .post-row[hidden] {
+    display: none;
+  }
+
+  .post-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 0.65rem;
+    flex-wrap: wrap;
+  }
+
+  .pill-construction {
+    background-color: rgba(217, 185, 130, 0.28);
+    color: var(--ink-walnut);
+    border: 1px solid var(--border-sand);
+  }
+
+  .post-row h2 {
+    font-size: 1.45rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .post-row p {
+    color: var(--ink-muted);
+    margin-bottom: 1.1rem;
+  }
+</style>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  const cards = document.querySelectorAll<HTMLElement>('[data-post-tags]');
+
+  function applyTopicFilter(topic: string) {
+    buttons.forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.topic === topic);
+    });
+    cards.forEach((card) => {
+      const tags = (card.dataset.postTags ?? '').split('|');
+      const match = topic === 'All' || tags.includes(topic);
+      card.hidden = !match;
+    });
+  }
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyTopicFilter(btn.dataset.topic ?? 'All');
+    });
+  });
+</script>
